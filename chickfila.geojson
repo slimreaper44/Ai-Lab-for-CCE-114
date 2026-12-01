@@ -1,0 +1,215 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.814316,
+          40.38133
+        ]
+      },
+      "properties": {
+        "name": "American Fork",
+        "address": "183 N West State Rd, American Fork, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.6475552,
+          40.2485
+        ]
+      },
+      "properties": {
+        "name": "Brigham Young University",
+        "address": "Wilkinson Student Center, Provo, UT",
+        "venue": "Campus",
+        "estimated_annual_revenue": 2000000,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 200000,
+        "revenue_basis": "Illustrative campus scenario; no comparable disclosed benchmark",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.66705,
+          40.25099
+        ]
+      },
+      "properties": {
+        "name": "Cougar & State",
+        "address": "484 W Cougar Blvd, Provo, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.8862430173,
+          40.4309865103
+        ]
+      },
+      "properties": {
+        "name": "Lehi Pointe",
+        "address": "3470 N Digital Dr, Lehi, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.6965661345,
+          40.2996102726
+        ]
+      },
+      "properties": {
+        "name": "Orem Plaza",
+        "address": "121 N State St, Orem, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.6420459888,
+          40.1225964175
+        ]
+      },
+      "properties": {
+        "name": "Spanish Fork",
+        "address": "825 E Highway 6, Spanish Fork, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.9171074592,
+          40.3788870757
+        ]
+      },
+      "properties": {
+        "name": "The Crossing in Saratoga Springs",
+        "address": "931 N Redwood Rd, Saratoga Springs, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.6790623,
+          40.2758748
+        ]
+      },
+      "properties": {
+        "name": "University Mall",
+        "address": "575 E University Pkwy Ste M208, Orem, UT",
+        "venue": "Mall",
+        "estimated_annual_revenue": 4579894,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 457989,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.714332,
+          40.278796
+        ]
+      },
+      "properties": {
+        "name": "Utah Valley University",
+        "address": "800 W University Pkwy, Orem, UT",
+        "venue": "Campus",
+        "estimated_annual_revenue": 2000000,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 200000,
+        "revenue_basis": "Illustrative campus scenario; no comparable disclosed benchmark",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -111.765299,
+          40.354152
+        ]
+      },
+      "properties": {
+        "name": "Valley Grove",
+        "address": "1712 W Pleasant Grove Blvd, Pleasant Grove, UT",
+        "venue": "Freestanding",
+        "estimated_annual_revenue": 9161239,
+        "assumed_profit_margin": 0.1,
+        "projected_annual_profit": 916124,
+        "revenue_basis": "2025 national venue average, 2026 franchise disclosure",
+        "location_source": "https://www.chick-fil-a.com/locations/browse/ut",
+        "financial_source": "https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/"
+      }
+    }
+  ]
+}
