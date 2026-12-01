@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Utah County Interactive Boundary Map</title>
+<title>Utah County | Chick-fil-A Locations & Financial Estimates</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 *{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#19344a;display:flex;flex-direction:column;min-height:100vh} header{background:#15354c;color:white;padding:22px 5%;} h1{font-size:clamp(22px,4vw,34px);margin:0 0 8px} header p{margin:0;color:#dbe8f0} main{padding:18px 5%;flex:1} #map{height:65vh;min-height:340px;border:1px solid #bacbd5;border-radius:8px} .legend{background:white;padding:12px;border-radius:5px;box-shadow:0 1px 6px #0003;line-height:1.6} .swatch{display:inline-block;width:22px;height:14px;background:#287ab84d;border:2px solid #1769a0;vertical-align:middle;margin-right:7px} footer{padding:12px 5%;font-size:13px;color:#465b6b} button{padding:9px 14px;border:1px solid #9eb5c5;border-radius:5px;background:white;color:#15354c;cursor:pointer} .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap} #status{font-size:14px} .leaflet-popup-content{line-height:1.7}
-</style>
+.dot{display:inline-block;width:13px;height:13px;border-radius:50%;background:#c8102e;border:1px solid white;margin-right:7px} .finance{background:white;padding:12px;margin:12px 0;border-radius:8px;line-height:1.6} .finance input{vertical-align:middle;max-width:100%}</style>
 </head>
 <body>
-<header><h1>Utah County Interactive Boundary Map</h1><p>Ben Clark | CCE 114 Geomatics</p></header>
-<main><div class="toolbar"><span id="status" role="status">Loading county boundary…</span><button id="reset" disabled>Reset map view</button></div><div id="map" aria-label="Interactive map of Utah County"></div></main>
-<footer>Data: Utah County boundary, QGIS-exported GeoJSON (original dataset vintage not verified). Basemap: © OpenStreetMap contributors.</footer>
+<header><h1>Utah County | Chick-fil-A Locations & Financial Estimates</h1><p>Ben Clark | CCE 114 Geomatics</p></header>
+<main><div class="toolbar"><span id="status" role="status">Loading county boundary…</span><button id="reset" disabled>Reset map view</button></div><div class="finance"><strong>Financial scenario</strong> · Profit margin: <input id="margin" type="range" min="0" max="30" step="1" value="10" aria-label="Assumed profit margin"><strong id="marginLabel">10%</strong><br><span id="totals">Loading restaurants…</span><br><small>Estimates only, not reported store sales or operator income. Campus revenue assumes $2 million per site; other sites use 2025 national venue averages.</small></div><div id="map" aria-label="Interactive map of Utah County"></div></main>
+<footer>Data: Utah County boundary, QGIS-exported GeoJSON (original dataset vintage not verified). Restaurants and coordinates: <a href="https://www.chick-fil-a.com/locations/browse/ut">Chick-fil-A official directory</a>. Revenue benchmarks: <a href="https://www.franchisechatter.com/2026/09/22/chick-fil-a-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/">2026 franchise disclosure summary</a>. Campus revenue and profit margins are illustrative assumptions. Basemap: © OpenStreetMap contributors.</footer>
 <script>
 const map = L.map('map').setView([40.23, -111.66], 10);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -21,10 +21,13 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(map);
 L.control.scale({imperial:true,metric:true}).addTo(map);
 const legend = L.control({position:'bottomright'});
-legend.onAdd = function(){const div=L.DomUtil.create('div','legend');div.innerHTML='<strong>Legend</strong><br><span class="swatch"></span>Utah County boundary';return div;};
+legend.onAdd = function(){const div=L.DomUtil.create('div','legend');div.innerHTML='<strong>Legend</strong><br><span class="swatch"></span>Utah County boundary<br><span class="dot"></span>Chick-fil-A location';return div;};
 legend.addTo(map);
 const status = document.getElementById('status');
 const reset = document.getElementById('reset');
+const countyGroup=L.layerGroup().addTo(map);
+const restaurantGroup=L.layerGroup().addTo(map);
+L.control.layers(null,{'Utah County boundary':countyGroup,'Chick-fil-A locations':restaurantGroup},{collapsed:false}).addTo(map);
 fetch('./data.geojson').then(response => {
   if (!response.ok) throw new Error('GeoJSON HTTP '+response.status);
   return response.json();
@@ -38,12 +41,20 @@ fetch('./data.geojson').then(response => {
       for(const [label,value] of fields){const row=document.createElement('div');const bold=document.createElement('strong');bold.textContent=label+': ';row.append(bold,document.createTextNode(String(value)));popup.append(row);}
       layer.bindPopup(popup);
     }
-  }).addTo(map);
+  }).addTo(countyGroup);
   const bounds=county.getBounds();
   if(!bounds.isValid()) throw new Error('No valid geometry');
   const fit=()=>map.fitBounds(bounds,{padding:[25,25]});
   fit();reset.disabled=false;reset.onclick=fit;
   status.textContent='Click inside the blue boundary to view county attributes.';
 }).catch(error=>{status.textContent='Unable to load boundary: '+error.message;console.error(error);});
+
+const margin=document.getElementById('margin');
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+let restaurants;
+function popup(p){return `<strong>Chick-fil-A — ${p.name}</strong><br>${p.address}<br>Venue: ${p.venue}<br>Estimated annual revenue: <b>${money(p.estimated_annual_revenue)}</b><br>Projected annual profit: <b>${money(p.estimated_annual_revenue*Number(margin.value)/100)}</b><br>Assumed margin: ${margin.value}%<br><small>${p.revenue_basis}. Not actual store financials or operator income.</small>`;}
+function update(){document.getElementById('marginLabel').textContent=margin.value+'%';if(!restaurants)return;let total=0;restaurants.eachLayer(layer=>{const p=layer.feature.properties;total+=p.estimated_annual_revenue;layer.setPopupContent(popup(p));});document.getElementById('totals').textContent='10 locations | Modeled annual revenue: '+money(total)+' | Projected annual profit: '+money(total*Number(margin.value)/100);}
+margin.addEventListener('input',update);
+fetch('./chickfila.geojson').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{restaurants=L.geoJSON(data,{pointToLayer:(f,latlng)=>L.circleMarker(latlng,{radius:8,color:'#fff',weight:2,fillColor:'#c8102e',fillOpacity:1}),onEachFeature:(f,l)=>l.bindPopup(popup(f.properties))}).addTo(restaurantGroup);update();}).catch(e=>{document.getElementById('totals').textContent='Restaurant layer could not load: '+e.message;});
 </script>
 </body></html>
