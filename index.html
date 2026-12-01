@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utah County Interactive Boundary Map</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#19344a;display:flex;flex-direction:column;min-height:100vh} header{background:#15354c;color:white;padding:22px 5%;} h1{font-size:clamp(22px,4vw,34px);margin:0 0 8px} header p{margin:0;color:#dbe8f0} main{padding:18px 5%;flex:1} #map{height:65vh;min-height:340px;border:1px solid #bacbd5;border-radius:8px} .legend{background:white;padding:12px;border-radius:5px;box-shadow:0 1px 6px #0003;line-height:1.6} .swatch{display:inline-block;width:22px;height:14px;background:#287ab84d;border:2px solid #1769a0;vertical-align:middle;margin-right:7px} footer{padding:12px 5%;font-size:13px;color:#465b6b} button{padding:9px 14px;border:1px solid #9eb5c5;border-radius:5px;background:white;color:#15354c;cursor:pointer} .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap} #status{font-size:14px} .leaflet-popup-content{line-height:1.7}
+</style>
+</head>
+<body>
+<header><h1>Utah County Interactive Boundary Map</h1><p>Ben Clark | CCE 114 Geomatics</p></header>
+<main><div class="toolbar"><span id="status" role="status">Loading county boundary…</span><button id="reset" disabled>Reset map view</button></div><div id="map" aria-label="Interactive map of Utah County"></div></main>
+<footer>Data: Utah County boundary, QGIS-exported GeoJSON (original dataset vintage not verified). Basemap: © OpenStreetMap contributors.</footer>
+<script>
+const map = L.map('map').setView([40.23, -111.66], 10);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
+L.control.scale({imperial:true,metric:true}).addTo(map);
+const legend = L.control({position:'bottomright'});
+legend.onAdd = function(){const div=L.DomUtil.create('div','legend');div.innerHTML='<strong>Legend</strong><br><span class="swatch"></span>Utah County boundary';return div;};
+legend.addTo(map);
+const status = document.getElementById('status');
+const reset = document.getElementById('reset');
+fetch('./data.geojson').then(response => {
+  if (!response.ok) throw new Error('GeoJSON HTTP '+response.status);
+  return response.json();
+}).then(data => {
+  const county = L.geoJSON(data, {
+    style: {color:'#1769a0',weight:3,fillColor:'#287ab8',fillOpacity:0.22},
+    onEachFeature: function(feature, layer){
+      const p=feature.properties;
+      const popup=document.createElement('div');
+      const fields=[['County',p.NAME],['County number',p.COUNTYNBR],['FIPS code',p.FIPS_STR],['Recorded population',Number(p.POP_LASTCE).toLocaleString('en-US')],['State Plane zone',p.STATEPLANE]];
+      for(const [label,value] of fields){const row=document.createElement('div');const bold=document.createElement('strong');bold.textContent=label+': ';row.append(bold,document.createTextNode(String(value)));popup.append(row);}
+      layer.bindPopup(popup);
+    }
+  }).addTo(map);
+  const bounds=county.getBounds();
+  if(!bounds.isValid()) throw new Error('No valid geometry');
+  const fit=()=>map.fitBounds(bounds,{padding:[25,25]});
+  fit();reset.disabled=false;reset.onclick=fit;
+  status.textContent='Click inside the blue boundary to view county attributes.';
+}).catch(error=>{status.textContent='Unable to load boundary: '+error.message;console.error(error);});
+</script>
+</body></html>
